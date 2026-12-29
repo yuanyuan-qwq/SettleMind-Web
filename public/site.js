@@ -35,6 +35,10 @@ function render() {
     ["Trip expenses", "Spending report", "Settlement"],
     ["旅程账单", "消费报表", "结算清单"],
   );
+  const step = t(
+    `STEP ${String(slide + 1).padStart(2, "0")} / ${String(labels.length).padStart(2, "0")}`,
+    `第 ${slide + 1} 步，共 ${labels.length} 步`,
+  );
   const phone = (n) =>
     `<button class="phone ${slide === n ? "focus" : ""} p${n}" data-shot="${n}" aria-label="${t("Zoom", "放大")} · ${labels[n]}"><img width="780" height="1624" src="assets/${["trip", "report", "settle"][n]}-${lang}-${theme}.png" alt="${labels[n]}"></button>`;
   const play = `<button class="play" data-play><svg width="32" height="34" viewBox="0 0 32 34"><path fill="#42c5ff" d="M2 2V32L17 17Z"/><path fill="#47d380" d="M2 2L22 13L17 17Z"/><path fill="#ff565e" d="M2 32L22 21L17 17Z"/><path fill="#ffcb41" d="M17 17L22 13L30 17L22 21Z"/></svg><span><small>${t("COMING SOON ON", "即将上线")}</small>Google Play</span></button>`;
@@ -100,7 +104,7 @@ function render() {
 ${compact ? `<div class="pair">${phone(0)}${phone(1)}</div>` : `<div class="stage">${[0, 1, 2].map((i) => phone(i)).join("")}</div>`}
 </div></section>
 <div class="strip">${[t("No account", "无需注册"), t("Works offline", "离线可用"), t("No ads", "没有广告")].map((x) => `<span>${icon("M4 12l5 5L20 6")}${x}</span>`).join("")}</div>
-<section class="tour wrap" id="tour">${phone(slide)}<div><div class="kicker">PENANG / 0${slide + 1}</div><h2>${labels[slide]}</h2><p>${mini[slide]}</p>${tabs}${play}</div></section>
+<section class="tour wrap" id="tour">${phone(slide)}<div><div class="kicker">${step}</div><h2>${labels[slide]}</h2><p>${mini[slide]}</p>${tabs}${play}</div></section>
 <section id="features"><div class="wrap"><h2>${t("From the first meal to the last transfer", "从第一餐到最后一笔转账")}</h2><div class="grid">${features.map(([h, p, i]) => `<div>${icon(i)}<h3>${h}</h3><p>${p}</p></div>`).join("")}</div></div></section>
 <footer class="wrap" id="contact">
   <div>

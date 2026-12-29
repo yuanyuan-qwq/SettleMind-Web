@@ -23,6 +23,11 @@ with sync_playwright() as pw:
    team=p.locator('footer a[target="_blank"]')
    assert team.get_attribute('href')=='https://tech-pilot-ai.netlify.app/'
    assert ('Tech Pilot AI 官网' if p.locator('html').get_attribute('lang').startswith('zh') else 'Tech Pilot AI website') in team.inner_text()
+   zh=p.locator('html').get_attribute('lang').startswith('zh')
+   for n in range(1,4):
+    p.click(f'.tour [data-n="{n-1}"]')
+    expected=f'第 {n} 步，共 3 步' if zh else f'STEP {n:02} / 03'
+    assert p.inner_text('.tour .kicker')==expected, (width,expected)
    state=p.title(),p.locator('body').get_attribute('class')
    p.reload()
    assert state==(p.title(),p.locator('body').get_attribute('class'))

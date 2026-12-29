@@ -95,14 +95,23 @@ function render() {
     ],
   ];
   document.querySelector("#site").innerHTML = `
-<header><nav>${brand}<a class="nav" href="#features">${t("Features", "功能介绍")}</a><a class="nav" href="#tour">${t("App tour", "界面预览")}</a><a class="nav" href="#contact">${t("Contact", "联系我")}</a><div class="tools"><a class="mail" href="#contact" aria-label="${t("Contact", "联系我")}">${icon("M2 5h20v14H2zM2 5l10 8L22 5")}</a><button id="lang">${icon("M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-8 10 0 20 8-10 0-20")}${t("中文", "EN")}</button><button id="theme" aria-label="${t("Toggle theme", "切换明暗主题")}">${icon(dark ? "M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" : "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z")}</button></div>${!compact ? play : ""}</nav></header>
+<header><nav>${brand}<a class="nav" href="#features">${t("Features", "功能介绍")}</a><a class="nav" href="#tour">${t("App tour", "界面预览")}</a><a class="nav" href="#contact">${t("Contact us", "联系我们")}</a><div class="tools"><a class="mail" href="#contact" aria-label="${t("Contact us", "联系我们")}">${icon("M2 5h20v14H2zM2 5l10 8L22 5")}</a><button id="lang">${icon("M12 2a10 10 0 1 0 .01 0M2 12h20M12 2q-8 10 0 20 8-10 0-20")}${t("中文", "EN")}</button><button id="theme" aria-label="${t("Toggle theme", "切换明暗主题")}">${icon(dark ? "M12 7a5 5 0 1 0 .01 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2" : "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z")}</button></div>${!compact ? play : ""}</nav></header>
 <main><section class="hero"><div class="wrap">${copy}
 ${compact ? `<div class="pair">${phone(0)}${phone(1)}</div>` : `<div class="stage">${[0, 1, 2].map((i) => phone(i)).join("")}</div>`}
 </div></section>
 <div class="strip">${[t("No account", "无需注册"), t("Works offline", "离线可用"), t("No ads", "没有广告")].map((x) => `<span>${icon("M4 12l5 5L20 6")}${x}</span>`).join("")}</div>
 <section class="tour wrap" id="tour">${phone(slide)}<div><div class="kicker">PENANG / 0${slide + 1}</div><h2>${labels[slide]}</h2><p>${mini[slide]}</p>${tabs}${play}</div></section>
 <section id="features"><div class="wrap"><h2>${t("From the first meal to the last transfer", "从第一餐到最后一笔转账")}</h2><div class="grid">${features.map(([h, p, i]) => `<div>${icon(i)}<h3>${h}</h3><p>${p}</p></div>`).join("")}</div></div></section>
-<footer class="wrap" id="contact"><div><h2>${t("Need help?", "需要帮忙？")}</h2><p>${t("Send a question or suggestion. Please leave out private receipts and payment details.", "遇到问题或想提建议，欢迎来信。请勿附上私人账单或付款资料。")}</p><a href="mailto:${mail}">${mail} ↗</a></div>${play}</footer></main>
+<footer class="wrap" id="contact">
+  <div>
+    <h2>${t("Contact us", "联系我们")}</h2>
+    <p>${t("Questions or feedback? Email us or reach our team through the Tech Pilot AI website. Please leave out private receipts and payment details.", "有问题或建议？欢迎发邮件或通过 Tech Pilot AI 官网联系我们。请勿附上私人账单或付款资料。")}</p>
+    <div class="contact-links">
+      <a href="mailto:${mail}">${mail} ↗</a>
+      <a href="https://tech-pilot-ai.netlify.app/" target="_blank" rel="noopener noreferrer">${t("Tech Pilot AI website", "Tech Pilot AI 官网")} ↗</a>
+    </div>
+  </div>
+  ${play}</footer></main>
 <dialog><button class="close" aria-label="${t("Close", "关闭")}">×</button><div id="content"></div></dialog>`;
   const $ = (s) => document.querySelector(s);
   $("#theme").onclick = () => {

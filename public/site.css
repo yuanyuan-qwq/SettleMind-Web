@@ -387,6 +387,16 @@ h3 {
 .grid p {
   font-size: 16px;
 }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 28px;
+}
+.contact-links a:hover,
+.contact-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 footer {
   padding: 74px 0;
   justify-content: space-between;

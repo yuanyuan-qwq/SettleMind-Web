@@ -20,6 +20,9 @@ with sync_playwright() as pw:
      box=x.bounding_box()
      assert box['x']>=0 and box['x']+box['width']<=w,(w,box)
    p.click('#lang' if i%2 else '#theme')
+   team=p.locator('footer a[target="_blank"]')
+   assert team.get_attribute('href')=='https://tech-pilot-ai.netlify.app/'
+   assert ('Tech Pilot AI 官网' if p.locator('html').get_attribute('lang').startswith('zh') else 'Tech Pilot AI website') in team.inner_text()
    state=p.title(),p.locator('body').get_attribute('class')
    p.reload()
    assert state==(p.title(),p.locator('body').get_attribute('class'))
@@ -34,7 +37,7 @@ with sync_playwright() as pw:
   p.locator('[data-play]:visible').first.click()
   assert 'Google Play' in p.inner_text('dialog[open]')
   p.click('.close')
-  assert p.get_attribute('footer a','href')=='mailto:yuanyuanitsolution@gmail.com'
+  assert p.get_attribute('footer a[href^=mailto]','href')=='mailto:yuanyuanitsolution@gmail.com'
   assert not errors,errors
   print(width,'PASS')
  b.close()

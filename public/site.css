@@ -387,7 +387,14 @@ h3 {
 .grid p {
   font-size: 16px;
 }
+.contact-links .instagram {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
 .contact-links {
+  align-items: center;
   display: flex;
   flex-wrap: wrap;
   column-gap: 28px;

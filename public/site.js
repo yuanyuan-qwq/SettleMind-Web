@@ -113,6 +113,13 @@ ${compact ? `<div class="pair">${phone(0)}${phone(1)}</div>` : `<div class="stag
     <div class="contact-links">
       <a href="mailto:${mail}">${mail} ↗</a>
       <a href="https://tech-pilot-ai.netlify.app/" target="_blank" rel="noopener noreferrer">${t("Tech Pilot AI website", "Tech Pilot AI 官网")} ↗</a>
+      <a class="instagram" href="https://www.instagram.com/techpilotai/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @techpilotai">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="6"/>
+          <circle cx="12" cy="12" r="4.6"/>
+          <circle cx="17.7" cy="6.3" r="1.25" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
     </div>
   </div>
   ${play}</footer></main>

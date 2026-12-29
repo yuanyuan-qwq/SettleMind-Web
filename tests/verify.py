@@ -20,7 +20,10 @@ with sync_playwright() as pw:
      box=x.bounding_box()
      assert box['x']>=0 and box['x']+box['width']<=w,(w,box)
    p.click('#lang' if i%2 else '#theme')
-   team=p.locator('footer a[target="_blank"]')
+   ig=p.get_by_role('link',name='Instagram @techpilotai')
+   assert ig.get_attribute('href')=='https://www.instagram.com/techpilotai/'
+   assert ig.locator('svg').is_visible() and not ig.inner_text().strip()
+   team=p.locator('footer a[href^="https://tech-pilot-ai."]')
    assert team.get_attribute('href')=='https://tech-pilot-ai.netlify.app/'
    assert ('Tech Pilot AI 官网' if p.locator('html').get_attribute('lang').startswith('zh') else 'Tech Pilot AI website') in team.inner_text()
    zh=p.locator('html').get_attribute('lang').startswith('zh')

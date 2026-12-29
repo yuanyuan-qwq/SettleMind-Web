@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 580" preserveAspectRatio="none">
+<defs>
+<linearGradient id="water" x2="0" y2="1"><stop stop-color="#98e6e2"/><stop offset="1" stop-color="#1ac2c2"/></linearGradient>
+<g id="tree" fill="currentColor"><path d="M0 0Q-7-126 56-233Q5-122 19 0Z"/>
+<path d="M55-228Q20-304-58-262Q-4-272 17-243L8-259L29-239L25-250L51-223Q-12-263-68-193Q-21-218-10-210L-5-218L-6-210L18-219L15-213L55-225Q-28-198 2-119L9-164L13-157L12-173L20-167L18-178L54-226Q72-194 67-172L74-179L71-159L79-167L75-130Q112-192 55-228Q99-227 112-205L111-215L126-196L126-207L164-168Q149-247 55-228Q91-253 116-246L106-252L133-251L124-257L172-255Q121-295 54-231Q69-289 97-307Q51-300 55-228Z"/></g>
+</defs>
+<circle cx="1250" cy="316" r="191" fill="#ffdd99"/>
+<path fill="#b8e9e7" d="M0 399L330 375Q471 373 603 320T881 304T1175 323Q1319 287 1414 192T1600 137V580H0"/>
+<path fill="#77cfce" d="M380 414Q685 391 808 349T1126 372Q1310 351 1410 290T1600 248V580H0"/>
+<path fill="#3cabae" d="M1090 411Q1273 384 1430 329T1600 289V475H1090"/>
+<path fill="url(#water)" d="M0 408H1600V580H0z"/>
+<path fill="#fff" opacity=".7" d="M180 431l502-4-153 8zm190 44l231-4-90 7zm776-38l302-4-127 8zm5 17l159-4-34 8zM820 550l327-5-90 8zM156 543l315-9-129 10z"/>
+<path d="M0 450Q133 431 289 471T649 514Q780 539 335 580H0" fill="#ffedc9" stroke="#fff" stroke-width="9"/>
+<path fill="#076077" d="M0 341Q117 410 156 428L303 464H0M1600 420Q1431 433 1353 510T1013 580H1600"/>
+<g color="#075471"><use href="#tree" transform="translate(-10 433) scale(.94)"/><use href="#tree" transform="translate(61 446) scale(.48)"/><use href="#tree" transform="translate(1560 469) scale(-1.25 1.25)"/><use href="#tree" transform="translate(1471 494) scale(-.7 .7)"/></g>
+<path fill="#073750" d="M0 580V415Q58 350 120 461Q210 449 218 495Q317 478 378 580ZM1600 397Q1478 425 1450 513Q1375 460 1343 544Q1222 508 1177 580H1600"/>
+<g fill="#075471" transform="translate(543 438)"><path d="M-27 0H39L24 11H-14Z"/><path fill="white" d="M0-64V-5H-24ZM5-53V-5H33Z"/></g></svg>
